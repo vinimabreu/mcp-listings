@@ -18,20 +18,7 @@ real one you would build against an MLS, a CRM, or any REST API.
 
 ## Architecture
 
-```
-        Claude  (Desktop / claude.ai connector / API)
-          |
-          |   MCP   (stdio  or  Streamable HTTP)
-          v
-   mcp-listings server          app/server.py   (official MCP SDK, FastMCP)
-          |                      five typed tools
-          |   plain function calls
-          v
-   query layer                  app/data.py     (search, stats, comps, trends)
-          |
-          v
-   data source                  data/listings.json   (synthetic sample)
-```
+![Architecture](docs/architecture.png)
 
 The query layer is pure Python with no network and no API key, so the whole
 project runs offline. **Swap `app/data.py` for a real MLS or REST client and the
